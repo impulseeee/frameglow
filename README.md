@@ -4,7 +4,9 @@
 
 ![帧光桌面编辑器，包含素材库、预览、属性面板和多轨时间线](docs/editor.png)
 
-**下载与运行**　从 GitHub 的 Releases 页面下载 `FrameGlow-v1.0.0.zip`，解压后按下方步骤启动。这是 Web 应用源码包。手机可通过浏览器访问已启动的服务。
+**[直接下载 v1.0.0 源码包（ZIP，约 29 MB）](https://github.com/impulseeee/frameglow/archive/refs/tags/v1.0.0.zip)**　·　[查看发布说明](https://github.com/impulseeee/frameglow/releases/tag/v1.0.0)
+
+解压后按下方步骤启动 Web 应用。手机可通过浏览器访问已启动的服务。
 
 ## 本机运行
 
