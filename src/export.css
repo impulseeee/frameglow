@@ -1,0 +1,370 @@
+.ex-dialog {
+  --ex-accent: #39e6c6;
+  --ex-field: #303137;
+  --ex-border: #393b41;
+  --ex-secondary: #aeb1bc;
+  color-scheme: dark;
+  z-index: 100;
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  color: #f3f4f6;
+  background: #202126;
+  border: 1px solid #41434a;
+  padding: 0;
+  margin: auto;
+  width: min(704px, calc(100vw - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 22px 70px #0505088c;
+  border-radius: 14px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.ex-dialog::backdrop {
+  background: #08090caa;
+  backdrop-filter: blur(3px);
+}
+.ex-dialog form {
+  margin: 0;
+  padding: 0;
+}
+.ex-dialog * {
+  box-sizing: border-box;
+}
+.ex-dialog :is(button, input) {
+  border: 0;
+  background: none;
+  color: inherit;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  min-width: 0;
+}
+.ex-dialog button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background-color 0.15s;
+}
+.ex-dialog button:focus-visible {
+  outline: 2px solid var(--ex-accent);
+  outline-offset: -2px;
+}
+.ex-dialog :disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.ex-dialog .ex-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 19px 9px 24px;
+}
+.ex-dialog h2 {
+  font-size: 18px;
+  line-height: 30px;
+  font-weight: 600;
+  margin: 0;
+}
+.ex-dialog .ex-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  color: #d2d4dc;
+}
+.ex-dialog .ex-close:hover {
+  background: #393a40;
+}
+.ex-dialog .ex-tabs {
+  display: flex;
+  padding-inline: 24px;
+  gap: 28px;
+  border-bottom: 1px solid var(--ex-border);
+}
+.ex-dialog .ex-tabs button {
+  position: relative;
+  color: #bdbfc8;
+  font-size: 14px;
+  height: 43px;
+}
+.ex-dialog .ex-tabs button:hover {
+  color: white;
+}
+.ex-dialog .ex-tabs button[aria-pressed='true'] {
+  color: var(--ex-accent);
+}
+.ex-dialog .ex-tabs button[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: currentColor;
+}
+.ex-dialog .ex-body {
+  display: grid;
+  grid-template-columns: 41% 1fr;
+  gap: 30px;
+  padding: 24px;
+}
+.ex-dialog .ex-left {
+  min-width: 0;
+}
+.ex-dialog .ex-thumb {
+  display: grid;
+  place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  aspect-ratio: 16 / 9;
+  border-radius: 7px;
+  background: #141519;
+  overflow: hidden;
+  color: var(--ex-secondary);
+  font-size: 12px;
+}
+.ex-dialog .ex-thumb canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  min-height: 0;
+  min-width: 0;
+}
+.ex-dialog dl {
+  display: grid;
+  gap: 7px;
+  margin: 16px 0 0;
+  font-size: 13px;
+}
+.ex-dialog dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ex-dialog dt {
+  color: var(--ex-secondary);
+}
+.ex-dialog dd {
+  margin: 0;
+}
+.ex-dialog .ex-settings {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+.ex-dialog .ex-row {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+  min-height: 33px;
+}
+.ex-dialog .ex-row > span:first-child {
+  color: #c9cbd4;
+}
+.ex-dialog .ex-row > strong {
+  font-weight: 500;
+}
+.ex-dialog .ex-name,
+.ex-dialog .ex-options {
+  background: var(--ex-field);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  height: 35px;
+}
+.ex-dialog .ex-name {
+  border: 1px solid #42444c;
+  padding-inline: 10px;
+  gap: 6px;
+}
+.ex-dialog .ex-name:focus-within {
+  border-color: var(--ex-accent);
+}
+.ex-dialog .ex-name input {
+  flex: 1;
+  outline: 0;
+}
+.ex-dialog .ex-name span {
+  color: #aeb1bb;
+}
+.ex-dialog .ex-options {
+  padding: 3px;
+  gap: 2px;
+}
+.ex-dialog .ex-options button {
+  height: 100%;
+  border-radius: 4px;
+  flex: 1;
+  color: #d5d7df;
+}
+.ex-dialog .ex-options button:hover {
+  background: #41434b;
+}
+.ex-dialog .ex-options button[aria-pressed='true'] {
+  color: #65f2d8;
+  background: #214641;
+  box-shadow: inset 0 0 0 1px #378f83;
+}
+.ex-dialog .ex-check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+.ex-dialog .ex-check input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--ex-accent);
+  cursor: pointer;
+}
+.ex-dialog .ex-status {
+  min-width: 0;
+  align-self: center;
+  overflow-wrap: anywhere;
+}
+.ex-dialog h3 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.ex-dialog h3 span,
+.ex-dialog .ex-complete {
+  color: var(--ex-accent);
+}
+.ex-dialog .ex-complete {
+  margin-bottom: 8px;
+}
+.ex-dialog p {
+  margin: 7px 0;
+  color: var(--ex-secondary);
+  font-size: 13px;
+}
+.ex-dialog progress {
+  width: 100%;
+  height: 6px;
+  border-radius: 6px;
+  accent-color: var(--ex-accent);
+  border: 0;
+  overflow: hidden;
+  background: #36383f;
+}
+.ex-dialog progress[value]::-webkit-progress-bar {
+  background: #36383f;
+}
+.ex-dialog progress[value]::-webkit-progress-value {
+  background: var(--ex-accent);
+}
+.ex-dialog .ex-note {
+  display: flex;
+  gap: 8px;
+  padding: 0 24px 20px;
+  color: var(--ex-secondary);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.ex-dialog .ex-note svg {
+  flex: none;
+  margin-top: 2px;
+}
+.ex-dialog .ex-warn {
+  color: #ffb591;
+}
+.ex-dialog .ex-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  padding: 15px 24px;
+  border-top: 1px solid var(--ex-border);
+}
+.ex-dialog .ex-actions button {
+  min-width: 88px;
+  padding: 0 16px;
+  height: 36px;
+  border-radius: 6px;
+  background: #34363d;
+  font-size: 14px;
+  font-weight: 500;
+}
+.ex-dialog .ex-actions button:hover:enabled {
+  background: #42444c;
+}
+.ex-dialog .ex-actions .ex-primary {
+  background: var(--ex-accent);
+  color: #082723;
+  font-weight: 600;
+}
+.ex-dialog .ex-actions .ex-primary:hover:enabled {
+  background: #6ff6dc;
+}
+@media (max-width: 625px) {
+  .ex-dialog {
+    width: min(460px, calc(100vw - 20px));
+    max-height: calc(100dvh - 20px);
+  }
+  .ex-dialog .ex-heading {
+    padding: 13px 12px 5px 16px;
+  }
+  .ex-dialog .ex-tabs {
+    padding-inline: 16px;
+    gap: 0;
+    justify-content: space-between;
+  }
+  .ex-dialog .ex-tabs button {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .ex-dialog .ex-body {
+    grid-template-columns: 100%;
+    padding: 18px 16px;
+    gap: 18px;
+  }
+  .ex-dialog .ex-left {
+    display: grid;
+    grid-template-columns: 44% 1fr;
+    gap: 12px;
+    align-items: center;
+  }
+  .ex-dialog dl {
+    margin: 0;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .ex-dialog .ex-settings {
+    gap: 10px;
+  }
+  .ex-dialog .ex-row {
+    grid-template-columns: 51px minmax(0, 1fr);
+  }
+  .ex-dialog .ex-note {
+    padding: 0 16px 15px;
+  }
+  .ex-dialog .ex-actions {
+    padding: 13px 16px;
+  }
+  .ex-dialog .ex-name input {
+    font-size: 16px;
+  }
+}
+@media (max-width: 360px) {
+  .ex-dialog .ex-left {
+    grid-template-columns: 38% 1fr;
+    gap: 8px;
+  }
+  .ex-dialog .ex-row {
+    font-size: 12px;
+  }
+}

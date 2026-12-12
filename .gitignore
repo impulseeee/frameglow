@@ -1,0 +1,15 @@
+node_modules/
+dist/
+work/
+shared/
+library-files/
+scratch/
+generated_images/
+asr/runtime/
+__pycache__/
+*.pyc
+*.frame
+*.log
+.env
+.env.*
+.DS_Store

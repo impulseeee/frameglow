@@ -1,0 +1,31 @@
+{
+  "name": "frameglow",
+  "version": "1.0.0",
+  "description": "帧光 · 中文视频剪辑与图片工作室",
+  "main": "server.mjs",
+  "scripts": {
+    "test": "tsc --noEmit && python3 -m unittest discover -s asr && node --experimental-strip-types --test tests/*.test.mjs",
+    "dev": "node server.mjs --dev",
+    "start": "node server.mjs",
+    "build": "tsc --noEmit && vite build && node bundle.mjs",
+    "asr": "python3 asr/install.py"
+  },
+  "type": "module",
+  "dependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "express": "^5.3.0",
+    "fflate": "^0.8.4",
+    "idb-keyval": "^6.3.0",
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "private": true
+}
